@@ -1,0 +1,17 @@
+{
+  "name": "DealWallet — Verified Deals & Instant Coupons",
+  "short_name": "DealWallet",
+  "description": "Find verified deals, calculate your final price after coupon, and jump straight to the store in 4 taps or fewer.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f8ff",
+  "theme_color": "#0066ff",
+  "icons": [
+    {
+      "src": "/dealwallet-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

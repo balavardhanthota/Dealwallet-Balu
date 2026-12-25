@@ -1,0 +1,70 @@
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  /* Typography — max 2 families, ₹ + Devanagari + Telugu fallback */
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Telugu', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Single-color-family Yellow / Tag-Gold palette */
+  --azure-50: #fffbeb;
+  --azure-100: #fef3c7;
+  --azure-200: #fde68a;
+  --azure-400: #ffe066;
+  --azure-500: #ffd43b;
+  --azure-600: #f5b800;
+  --azure-700: #b37d00;
+  --azure-900: #241700;
+  --tag-gold: #ffd43b;
+  --tag-gold-ink: #1f1400;
+
+  /* Semantic surfaces & inks (WCAG AA >= 4.5:1) */
+  --bg-canvas: light-dark(#fffdf4, #0c0b06);
+  --bg-elevated: light-dark(rgba(255, 255, 255, 0.9), rgba(24, 21, 12, 0.86));
+  --bg-elevated-strong: light-dark(#ffffff, #17140b);
+  --bg-tint: light-dark(rgba(245, 184, 0, 0.1), rgba(255, 212, 59, 0.12));
+  --bg-tint-strong: light-dark(rgba(245, 184, 0, 0.2), rgba(255, 212, 59, 0.22));
+
+  --ink-primary: light-dark(#1a1404, #fffbeb);
+  --ink-secondary: light-dark(#4a3c16, #e8dbb4);
+  --ink-muted: light-dark(#665425, #bfae7a);
+  --ink-accent: light-dark(#8a5a00, #ffd43b);
+
+  /* Glossy borders & specular highlights */
+  --border-subtle: light-dark(rgba(179, 125, 0, 0.18), rgba(255, 212, 59, 0.22));
+  --border-strong: light-dark(rgba(179, 125, 0, 0.42), rgba(255, 212, 59, 0.48));
+  --gloss-highlight: light-dark(rgba(255, 255, 255, 0.95), rgba(255, 240, 179, 0.16));
+  --gloss-shadow: light-dark(
+    0 12px 32px -8px rgba(168, 120, 0, 0.14),
+    0 16px 36px -8px rgba(0, 0, 0, 0.6)
+  );
+  --gloss-shadow-hover: light-dark(
+    0 20px 44px -10px rgba(204, 143, 0, 0.25),
+    0 22px 48px -10px rgba(255, 212, 59, 0.22)
+  );
+
+  /* Status tokens (never colour alone — always paired with icons/text) */
+  --status-success-bg: light-dark(#e6f7ee, rgba(16, 185, 129, 0.18));
+  --status-success-ink: light-dark(#065f46, #6ee7b7);
+  --status-warn-bg: light-dark(#fff7e0, rgba(255, 212, 59, 0.16));
+  --status-warn-ink: light-dark(#784b00, #fde68a);
+  --status-danger-bg: light-dark(#feeceb, rgba(239, 68, 68, 0.18));
+  --status-danger-ink: light-dark(#991b1b, #fca5a5);
+
+  /* Radii & Spacing */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  --container-max: 1440px;
+  --gutter: clamp(14px, 2.2vw, 28px);
+  --focus-ring: 0 0 0 3px var(--bg-canvas), 0 0 0 6px var(--azure-600);
+}

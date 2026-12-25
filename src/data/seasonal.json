@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "winter-tech-fest",
+    "title": "Winter Tech Fest",
+    "subtitle": "Noise-cancelling audio, 4K monitors, and smart home upgrades at year-end lows.",
+    "badge": "Peak Season",
+    "windowLabel": "Dec 20 – Jan 05",
+    "endsAtISO": "2027-01-05T23:59:00+05:30",
+    "highlightMetric": "Up to 48% combined drop",
+    "description": "Hand-checked year-end tech markdowns where store sale prices stack directly with instant checkout coupons."
+  },
+  {
+    "slug": "year-end-fashion",
+    "title": "Year-End Wardrobe Drop",
+    "subtitle": "Tailored blazers, winter knits, and running sneakers from Myntra & AJIO.",
+    "badge": "Most Clicked",
+    "windowLabel": "Dec 22 – Jan 02",
+    "endsAtISO": "2027-01-02T23:59:00+05:30",
+    "highlightMetric": "Extra 20% – ₹500 off",
+    "description": "Seasonal fashion clearance with live size-stock checks and verified cart codes."
+  },
+  {
+    "slug": "festive-home-refresh",
+    "title": "New Year Home Refresh",
+    "subtitle": "Espresso makers, air purifiers, and warm smart lighting for 2027.",
+    "badge": "Fresh Drops",
+    "windowLabel": "Dec 24 – Jan 10",
+    "endsAtISO": "2027-01-10T23:59:00+05:30",
+    "highlightMetric": "Flat ₹1,000+ savings",
+    "description": "Upgrade your kitchen and living room with verified appliance and decor coupons."
+  },
+  {
+    "slug": "travel-commute-2026",
+    "title": "Winter Travel & Commute",
+    "subtitle": "Hardshell cabin luggage, GaN fast chargers, and skincare travel kits.",
+    "badge": "Limited Run",
+    "windowLabel": "Dec 18 – Dec 31",
+    "endsAtISO": "2026-12-31T23:59:00+05:30",
+    "highlightMetric": "From ₹699 after code",
+    "description": "Year-end getaway essentials checked for real price drops and fast delivery."
+  }
+]

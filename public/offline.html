@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>You are offline — DealWallet</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: light-dark(#f3f7ff, #070d19);
+        color: light-dark(#0b1730, #edf3ff);
+      }
+      .card {
+        max-width: 460px;
+        padding: 32px;
+        border-radius: 24px;
+        background: light-dark(rgba(255, 255, 255, 0.86), rgba(14, 24, 44, 0.86));
+        border: 1px solid light-dark(rgba(0, 102, 255, 0.18), rgba(86, 156, 255, 0.25));
+        box-shadow: 0 20px 50px rgba(0, 72, 190, 0.16);
+        text-align: center;
+      }
+      h1 {
+        font-size: 1.5rem;
+        margin: 16px 0 8px;
+      }
+      p {
+        font-size: 1rem;
+        line-height: 1.6;
+        opacity: 0.85;
+        margin: 0 0 24px;
+      }
+      button {
+        min-height: 48px;
+        padding: 0 24px;
+        border: 0;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #0073ff, #0050d4);
+        color: #fff;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <img src="/dealwallet-logo.png" alt="DealWallet" width="160" height="36" style="object-fit: contain;" />
+      <h1>You appear to be offline</h1>
+      <p>
+        DealWallet needs an internet connection to check live prices and coupon codes. Reconnect to Wi-Fi or mobile data and try again.
+      </p>
+      <button type="button" onclick="window.location.reload()">Try again</button>
+    </main>
+  </body>
+</html>

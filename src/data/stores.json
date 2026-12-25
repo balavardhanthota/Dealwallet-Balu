@@ -1,0 +1,98 @@
+[
+  {
+    "slug": "amazon-in",
+    "name": "Amazon India",
+    "tagline": "Flagship electronics, home tech & daily essentials with stackable bank + coupon drops.",
+    "domain": "amazon.in",
+    "logoText": "AZ",
+    "accentHex": "#ffd43b",
+    "featuredCoupon": "WALLET10",
+    "featuredCouponSummary": "Extra 10% off up to ₹1,500 on select electronics",
+    "avgSavingsPercent": 38,
+    "appScheme": "com.amazon.mobile.shopping://",
+    "extraCoupons": [
+      { "code": "WALLET10", "summary": "Extra 10% off (max ₹1,500) on audio & home tech", "minOrder": "₹4,999" },
+      { "code": "ANKER10", "summary": "Flat 10% off on GaN chargers & power banks", "minOrder": "₹1,999" },
+      { "code": "TRIP1000", "summary": "Flat ₹1,000 off on Samsonite & travel luggage", "minOrder": "₹7,999" }
+    ]
+  },
+  {
+    "slug": "flipkart",
+    "name": "Flipkart",
+    "tagline": "Smartphones, laptops, and seasonal appliance price drops verified hourly.",
+    "domain": "flipkart.com",
+    "logoText": "FK",
+    "accentHex": "#ffd43b",
+    "featuredCoupon": "FKDEAL800",
+    "featuredCouponSummary": "Flat ₹800 off on orders above ₹6,999",
+    "avgSavingsPercent": 35,
+    "appScheme": "flipkart://",
+    "extraCoupons": [
+      { "code": "FKDEAL800", "summary": "Flat ₹800 instant off on tablets & kitchen appliances", "minOrder": "₹6,999" },
+      { "code": "WINTERFK5", "summary": "Extra 5% off on winter appliances & heaters", "minOrder": "₹2,499" }
+    ]
+  },
+  {
+    "slug": "myntra",
+    "name": "Myntra",
+    "tagline": "Curated winterwear, sneakers, and ethnic drops with instant cart coupon codes.",
+    "domain": "myntra.com",
+    "logoText": "MY",
+    "accentHex": "#ffd43b",
+    "featuredCoupon": "MYNTRA400",
+    "featuredCouponSummary": "Flat ₹400 off on apparel above ₹1,999",
+    "avgSavingsPercent": 46,
+    "appScheme": "myntra://",
+    "extraCoupons": [
+      { "code": "MYNTRA400", "summary": "Flat ₹400 off on denim, sweaters & winterwear", "minOrder": "₹1,999" },
+      { "code": "MYNTRA20", "summary": "Extra 20% off on select footwear & jackets", "minOrder": "₹2,499" }
+    ]
+  },
+  {
+    "slug": "ajio",
+    "name": "AJIO",
+    "tagline": "Streetwear, denim, and luxury-label markdowns with extra checkout codes.",
+    "domain": "ajio.com",
+    "logoText": "AJ",
+    "accentHex": "#ffd43b",
+    "featuredCoupon": "AJIOWINTER",
+    "featuredCouponSummary": "Extra 20% off on winter jackets & denim",
+    "avgSavingsPercent": 49,
+    "appScheme": "ajio://",
+    "extraCoupons": [
+      { "code": "AJIOWINTER", "summary": "Extra 20% off on winter outerwear & hoodies", "minOrder": "₹1,499" },
+      { "code": "AJIO20", "summary": "Extra 20% off on Nike & Adidas running shoes", "minOrder": "₹2,999" }
+    ]
+  },
+  {
+    "slug": "croma",
+    "name": "Croma",
+    "tagline": "Authorized audio, OLED TVs, and home appliances with instant store-pickup codes.",
+    "domain": "croma.com",
+    "logoText": "CR",
+    "accentHex": "#ffd43b",
+    "featuredCoupon": "CROMA1200",
+    "featuredCouponSummary": "Flat ₹1,200 instant discount on audio & TVs",
+    "avgSavingsPercent": 31,
+    "extraCoupons": [
+      { "code": "CROMA1200", "summary": "Flat ₹1,200 off on monitors, ANC audio & TVs", "minOrder": "₹14,999" },
+      { "code": "JBL500", "summary": "Flat ₹500 off on JBL portable speakers", "minOrder": "₹4,999" }
+    ]
+  },
+  {
+    "slug": "nykaa",
+    "name": "Nykaa",
+    "tagline": "Skincare, fragrances, and grooming kits with verified checkout promo codes.",
+    "domain": "nykaa.com",
+    "logoText": "NY",
+    "accentHex": "#ffd43b",
+    "featuredCoupon": "GLOW250",
+    "featuredCouponSummary": "Flat ₹250 off on orders above ₹1,499",
+    "avgSavingsPercent": 33,
+    "appScheme": "nykaa://",
+    "extraCoupons": [
+      { "code": "GLOW250", "summary": "Flat ₹250 off on winter skincare & serums", "minOrder": "₹1,499" },
+      { "code": "NYKAA1500", "summary": "Flat ₹1,500 off on Dyson & luxury beauty tools", "minOrder": "₹19,999" }
+    ]
+  }
+]
