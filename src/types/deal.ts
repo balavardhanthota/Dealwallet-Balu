@@ -11,10 +11,11 @@ export interface Deal {
   seasonSlug: string;
   dealPrice: number;
   originalPrice: number;
-  couponCode: string;
-  couponLabel: string;
-  couponDiscountType: CouponDiscountType;
-  couponDiscountValue: number;
+  couponCode?: string;
+  couponLabel?: string;
+  couponDiscountType?: CouponDiscountType;
+  couponDiscountValue?: number;
+  cardOffer?: string;
   priceAfterCoupon: number;
   lastCheckedISO: string;
   endsAtISO: string;
@@ -80,6 +81,66 @@ export interface CreditCardOffer {
   clicks: number;
   applyUrl: string;
   cardGradient: string;
+}
+
+export interface ProductMerchantOffer {
+  storeSlug: string;
+  storeName: string;
+  price: number;
+  originalPrice: number;
+  couponCode?: string;
+  priceAfterCoupon: number;
+  url: string;
+  inStock: boolean;
+}
+
+export interface ProductSpec {
+  label: string;
+  value: string;
+}
+
+export interface Product {
+  id: string;
+  slug: string;
+  title: string;
+  brand: string;
+  category: string;
+  subcategory: string;
+  rating: number;
+  reviewCount: number;
+  description: string;
+  gallery: string[];
+  specs: ProductSpec[];
+  merchants: ProductMerchantOffer[];
+  relatedDealSlug?: string;
+}
+
+export interface CategoryItem {
+  slug: string;
+  name: string;
+  description: string;
+  subcategories: string[];
+  featuredTags: string[];
+}
+
+export interface BlogSection {
+  id: string;
+  heading: string;
+  body: string;
+}
+
+export interface BlogArticle {
+  slug: string;
+  title: string;
+  category: string;
+  author: string;
+  authorRole: string;
+  publishedDate: string;
+  readTime: string;
+  coverImage: string;
+  excerpt: string;
+  sections: BlogSection[];
+  relatedDealSlugs: string[];
 }
 
 export interface DealQuery {

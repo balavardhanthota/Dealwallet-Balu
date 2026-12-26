@@ -18,6 +18,7 @@ import {
   Tag,
   TrendingUp,
 } from 'lucide-react';
+import { CouponTicket } from '../components/CouponTicket';
 import { DealCard } from '../components/DealCard';
 import { StoreLogo } from '../components/StoreLogo';
 import {
@@ -94,9 +95,10 @@ export function HomePage({ onNavigate, onQuickSearch }: HomePageProps) {
   const [slideIdx, setSlideIdx] = useState(0);
   const [paused, setPaused] = useState(false);
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
-  const [nowMs, setNowMs] = useState(() => Date.now());
+  const [nowMs, setNowMs] = useState(() => Date.parse('2026-12-24T12:00:00+05:30'));
 
   useEffect(() => {
+    setNowMs(Date.now());
     const id = window.setInterval(() => setNowMs(Date.now()), 1000);
     return () => window.clearInterval(id);
   }, []);
@@ -182,14 +184,14 @@ export function HomePage({ onNavigate, onQuickSearch }: HomePageProps) {
               </h1>
 
               <p style={{ margin: '0 0 16px', color: 'var(--ink-secondary)', fontSize: '0.98rem', maxWidth: '52ch' }}>
-                Final price after coupon{' '}
+                {activeBannerDeal.couponCode ? 'Final price after coupon ' : activeBannerDeal.cardOffer ? 'Final price with card offer ' : 'Live deal price '}
                 <strong style={{ color: 'var(--ink-primary)', fontSize: '1.38rem' }}>
                   {formatINR(activeBannerDeal.priceAfterCoupon)}
                 </strong>{' '}
                 <span style={{ textDecoration: 'line-through', color: 'var(--ink-muted)' }}>
                   {formatINR(activeBannerDeal.originalPrice)}
                 </span>{' '}
-                · {activeBannerDeal.couponLabel}
+                {activeBannerDeal.couponLabel ? `· ${activeBannerDeal.couponLabel}` : activeBannerDeal.cardOffer ? `· ${activeBannerDeal.cardOffer}` : ''}
               </p>
 
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center', marginBottom: '16px' }}>
@@ -205,19 +207,11 @@ export function HomePage({ onNavigate, onQuickSearch }: HomePageProps) {
                   <ArrowRight size={18} aria-hidden="true" />
                 </a>
 
-                <button
-                  type="button"
-                  className="btn-yellow"
-                  onClick={() => handleCopyCode(activeBannerDeal.couponCode)}
-                >
-                  <Tag size={16} aria-hidden="true" />
-                  <span>{activeBannerDeal.couponCode}</span>
-                  {copiedCode === activeBannerDeal.couponCode ? (
-                    <Check size={16} aria-hidden="true" />
-                  ) : (
-                    <Copy size={16} aria-hidden="true" />
-                  )}
-                </button>
+                {activeBannerDeal.couponCode && (
+                  <div style={{ minWidth: '210px' }}>
+                    <CouponTicket code={activeBannerDeal.couponCode} />
+                  </div>
+                )}
 
                 <a
                   href="/coupons"
@@ -411,23 +405,24 @@ export function HomePage({ onNavigate, onQuickSearch }: HomePageProps) {
                         e.preventDefault();
                         onNavigate(`/deals/${deal.slug}`);
                       }}
-                      style={{ display: 'block', borderRadius: '12px', overflow: 'hidden', marginBottom: '10px' }}
+                      style={{ display: 'block', borderRadius: '10px', overflow: 'hidden', marginBottom: '8px', height: '145px' }}
                     >
                       <img
                         src={deal.imageUrl}
                         alt={deal.imageAlt}
-                        width={480}
-                        height={300}
-                        style={{ width: '100%', aspectRatio: '16 / 10', objectFit: 'cover' }}
+                        width={400}
+                        height={145}
+                        style={{ width: '100%', height: '145px', objectFit: 'cover' }}
                       />
                     </a>
 
                     <h3
                       style={{
                         margin: '0 0 6px',
-                        fontSize: '0.96rem',
+                        fontSize: '0.94rem',
                         fontWeight: 700,
                         lineHeight: 1.3,
+                        height: '2.6em',
                         display: '-webkit-box',
                         WebkitLineClamp: 2,
                         WebkitBoxOrient: 'vertical',
@@ -447,7 +442,13 @@ export function HomePage({ onNavigate, onQuickSearch }: HomePageProps) {
                     </h3>
 
                     <div style={{ fontSize: '0.78rem', color: '#32486d', fontWeight: 600 }}>
-                      Code: <strong style={{ fontFamily: 'var(--font-mono)' }}>{deal.couponCode}</strong>
+                      {deal.couponCode ? (
+                        <>Coupon: <strong style={{ fontFamily: 'var(--font-mono)' }}>{'••••' + deal.couponCode.slice(-2)}</strong></>
+                      ) : deal.cardOffer ? (
+                        <span>{deal.cardOffer}</span>
+                      ) : (
+                        <span>Direct Price Drop</span>
+                      )}
                     </div>
                   </div>
 
@@ -651,13 +652,7 @@ export function HomePage({ onNavigate, onQuickSearch }: HomePageProps) {
           </a>
         </div>
 
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(195px, 1fr))',
-            gap: '12px',
-          }}
-        >
+        <div className="stores-strip-grid">
           {stores.map((store) => (
             <a
               key={store.slug}
@@ -668,19 +663,21 @@ export function HomePage({ onNavigate, onQuickSearch }: HomePageProps) {
               }}
               className="gloss-card"
               style={{
-                padding: '14px',
+                padding: '12px',
                 display: 'flex',
                 alignItems: 'center',
-                gap: '12px',
+                gap: '10px',
                 textDecoration: 'none',
                 color: 'var(--ink-primary)',
               }}
             >
-              <StoreLogo name={store.name} domain={store.domain} fallbackText={store.logoText} size={44} />
+              <StoreLogo name={store.name} domain={store.domain} fallbackText={store.logoText} size={40} />
               <div style={{ minWidth: 0 }}>
-                <div style={{ fontWeight: 800, fontSize: '0.98rem' }}>{store.name}</div>
-                <div style={{ fontSize: '0.78rem', color: 'var(--ink-accent)', fontWeight: 700 }}>
-                  Up to {store.avgSavingsPercent}% off · {store.dealCount} deals
+                <div style={{ fontWeight: 800, fontSize: '0.92rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  {store.name}
+                </div>
+                <div style={{ fontSize: '0.75rem', color: 'var(--ink-accent)', fontWeight: 700, whiteSpace: 'nowrap' }}>
+                  Up to {store.avgSavingsPercent}% · {store.dealCount} deals
                 </div>
               </div>
             </a>

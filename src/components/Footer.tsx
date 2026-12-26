@@ -45,7 +45,9 @@ export function Footer({ onNavigate, onOpenCookieSettings }: FooterProps) {
                 { label: 'All Live Deals', path: '/deals' },
                 { label: 'Verified Coupons', path: '/coupons' },
                 { label: 'Store Directory', path: '/stores' },
+                { label: 'Categories', path: '/categories' },
                 { label: 'Credit Cards', path: '/credit-cards' },
+                { label: 'Shopping Blog', path: '/blog' },
               ].map((item) => (
                 <li key={item.path}>
                   <a

@@ -100,7 +100,7 @@ export function queryDeals(query: DealQuery = {}): {
     if (category && category !== 'All' && deal.category !== category) return false;
     if (seasonSlug && deal.seasonSlug !== seasonSlug) return false;
     if (q) {
-      const hay = `${deal.title} ${deal.brand} ${deal.storeName} ${deal.category} ${deal.couponCode}`.toLowerCase();
+      const hay = `${deal.title} ${deal.brand} ${deal.storeName} ${deal.category} ${deal.couponCode ?? ''} ${deal.cardOffer ?? ''}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;

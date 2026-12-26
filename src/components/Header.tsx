@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Menu, Moon, Search, Sun, User, X } from 'lucide-react';
+import { formatINR, queryDeals } from '../utils/dealEngine';
 
 interface HeaderProps {
   currentPath: string;
@@ -21,18 +22,32 @@ export function Header({
   userEmail,
 }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
-  const [isDark, setIsDark] = useState<boolean>(() => {
+  const [isDark, setIsDark] = useState<boolean>(false);
+
+  useEffect(() => {
     try {
       const saved = localStorage.getItem('dw-color-scheme');
-      if (saved === 'dark') return true;
-      if (saved === 'light') return false;
+      if (saved === 'dark') {
+        setIsDark(true);
+        return;
+      }
+      if (saved === 'light') {
+        setIsDark(false);
+        return;
+      }
     } catch {
       // ignore
     }
-    return typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  });
+    setIsDark(window.matchMedia('(prefers-color-scheme: dark)').matches);
+  }, []);
 
   const drawerRef = useRef<HTMLDialogElement>(null);
+  const [showSuggestions, setShowSuggestions] = useState(false);
+
+  const suggestions =
+    searchValue.trim().length >= 2
+      ? queryDeals({ search: searchValue, limit: 4 }).items
+      : [];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 18);
@@ -84,7 +99,9 @@ export function Header({
     { label: 'Deals', path: '/deals' },
     { label: 'Coupons', path: '/coupons' },
     { label: 'Stores', path: '/stores' },
+    { label: 'Categories', path: '/categories' },
     { label: 'Credit Cards', path: '/credit-cards' },
+    { label: 'Blog', path: '/blog' },
   ];
 
   return (
@@ -135,50 +152,105 @@ export function Header({
           />
         </a>
 
-        {/* Always-Visible Search Bar */}
-        <form
-          role="search"
-          onSubmit={handleFormSubmit}
-          style={{
-            flex: '1 1 240px',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '6px',
-            padding: '4px 6px 4px 14px',
-            borderRadius: 'var(--radius-pill)',
-            background: 'var(--bg-elevated-strong)',
-            border: '1px solid var(--border-subtle)',
-            boxShadow: 'inset 0 1px 2px rgba(0, 40, 120, 0.06)',
-          }}
-        >
-          <Search size={18} style={{ color: 'var(--ink-muted)', flexShrink: 0 }} aria-hidden="true" />
-          <label htmlFor="dw-global-search" className="sr-only">
-            Search deals, coupons, or stores
-          </label>
-          <input
-            id="dw-global-search"
-            type="search"
-            value={searchValue}
-            onChange={(e) => onSearchChange(e.target.value)}
-            placeholder="Search deals, coupons, or stores..."
-            style={{
-              width: '100%',
-              minWidth: 0,
-              border: 0,
-              outline: 'none',
-              background: 'transparent',
-              fontSize: '0.95rem',
-              minHeight: '38px',
+        {/* Always-Visible Search Bar with JSON Autocomplete */}
+        <div style={{ position: 'relative', flex: '1 1 220px' }}>
+          <form
+            role="search"
+            onSubmit={(e) => {
+              setShowSuggestions(false);
+              handleFormSubmit(e);
             }}
-          />
-          <button
-            type="submit"
-            className="btn-primary"
-            style={{ minHeight: '38px', padding: '6px 16px', fontSize: '0.88rem' }}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '6px',
+              padding: '4px 6px 4px 14px',
+              borderRadius: 'var(--radius-pill)',
+              background: 'var(--bg-elevated-strong)',
+              border: '1px solid var(--border-subtle)',
+              boxShadow: 'inset 0 1px 2px rgba(0, 40, 120, 0.06)',
+            }}
           >
-            Search
-          </button>
-        </form>
+            <Search size={18} style={{ color: 'var(--ink-muted)', flexShrink: 0 }} aria-hidden="true" />
+            <label htmlFor="dw-global-search" className="sr-only">
+              Search deals, coupons, or stores
+            </label>
+            <input
+              id="dw-global-search"
+              type="search"
+              value={searchValue}
+              onFocus={() => setShowSuggestions(true)}
+              onBlur={() => window.setTimeout(() => setShowSuggestions(false), 180)}
+              onChange={(e) => {
+                onSearchChange(e.target.value);
+                setShowSuggestions(true);
+              }}
+              placeholder="Search deals, coupons, or stores..."
+              style={{
+                width: '100%',
+                minWidth: 0,
+                border: 0,
+                outline: 'none',
+                background: 'transparent',
+                fontSize: '0.92rem',
+                minHeight: '38px',
+              }}
+            />
+            <button
+              type="submit"
+              className="btn-primary"
+              style={{ minHeight: '38px', padding: '6px 14px', fontSize: '0.86rem' }}
+            >
+              Search
+            </button>
+          </form>
+
+          {showSuggestions && suggestions.length > 0 && (
+            <div
+              role="listbox"
+              aria-label="Search suggestions"
+              className="gloss-surface"
+              style={{
+                position: 'absolute',
+                top: 'calc(100% + 6px)',
+                left: 0,
+                right: 0,
+                zIndex: 200,
+                padding: '8px',
+                background: 'var(--bg-elevated-strong)',
+                display: 'grid',
+                gap: '4px',
+              }}
+            >
+              {suggestions.map((item) => (
+                <a
+                  key={item.id}
+                  href={`/deals/${item.slug}`}
+                  onMouseDown={(e) => {
+                    e.preventDefault();
+                    setShowSuggestions(false);
+                    onNavigate(`/deals/${item.slug}`);
+                  }}
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    gap: '10px',
+                    padding: '8px 10px',
+                    borderRadius: '10px',
+                    color: 'var(--ink-primary)',
+                    fontSize: '0.88rem',
+                  }}
+                >
+                  <span style={{ fontWeight: 600 }}>{item.title}</span>
+                  <strong style={{ whiteSpace: 'nowrap', color: 'var(--ink-accent)' }}>
+                    {formatINR(item.priceAfterCoupon)}
+                  </strong>
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
 
         {/* Desktop Nav */}
         <nav
@@ -246,7 +318,7 @@ export function Header({
       {/* Responsive CSS for nav visibility */}
       <style>{`
         .dw-mobile-menu-btn { display: none; }
-        @media (max-width: 900px) {
+        @media (max-width: 1120px) {
           .dw-desktop-nav { display: none !important; }
           .dw-mobile-menu-btn { display: inline-flex; }
         }
@@ -269,7 +341,6 @@ export function Header({
         </div>
         <div style={{ display: 'grid', gap: '10px', minWidth: '240px' }}>
           {[
-            { label: 'Home', path: '/' },
             ...navItems,
             { label: userEmail ? 'My Account' : 'Sign in / Create Account', path: userEmail ? '/account' : '/login' },
             { label: 'Terms & Conditions', path: '/terms' },

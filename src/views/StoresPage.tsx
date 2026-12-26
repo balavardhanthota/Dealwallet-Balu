@@ -1,7 +1,6 @@
 'use client';
 
-import { useState } from 'react';
-import { ArrowRight, Check, Copy } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { StoreLogo } from '../components/StoreLogo';
 import { getActiveStores } from '../utils/dealEngine';
 
@@ -11,17 +10,6 @@ interface StoresPageProps {
 
 export function StoresPage({ onNavigate }: StoresPageProps) {
   const stores = getActiveStores();
-  const [copiedSlug, setCopiedSlug] = useState<string | null>(null);
-
-  async function copyStoreCode(slug: string, code: string) {
-    try {
-      await navigator.clipboard.writeText(code);
-    } catch {
-      // ignore
-    }
-    setCopiedSlug(slug);
-    window.setTimeout(() => setCopiedSlug(null), 2000);
-  }
 
   return (
     <div className="container" style={{ paddingTop: '24px' }}>
@@ -30,7 +18,7 @@ export function StoresPage({ onNavigate }: StoresPageProps) {
           Partner Stores with Live Deals
         </h1>
         <p style={{ margin: 0, color: 'var(--ink-secondary)' }}>
-          Every store below has active, price-checked deals and verified checkout codes.
+          Explore curated deals, unique picks, and recommended price drops for every partner store.
         </p>
       </div>
 
@@ -58,31 +46,9 @@ export function StoresPage({ onNavigate }: StoresPageProps) {
                 </div>
               </div>
 
-              <p style={{ margin: '0 0 14px', fontSize: '0.92rem', color: 'var(--ink-secondary)' }}>
+              <p style={{ margin: 0, fontSize: '0.92rem', color: 'var(--ink-secondary)' }}>
                 {store.tagline}
               </p>
-
-              <button
-                type="button"
-                className="btn-gold-chip"
-                onClick={() => copyStoreCode(store.slug, store.featuredCoupon)}
-                style={{ width: '100%', justifyContent: 'space-between' }}
-              >
-                <span>{store.featuredCoupon}</span>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontFamily: 'var(--font-sans)', fontSize: '0.82rem' }}>
-                  {copiedSlug === store.slug ? (
-                    <>
-                      <Check size={15} aria-hidden="true" />
-                      Copied!
-                    </>
-                  ) : (
-                    <>
-                      <Copy size={15} aria-hidden="true" />
-                      Copy code
-                    </>
-                  )}
-                </span>
-              </button>
             </div>
 
             <a
@@ -93,7 +59,7 @@ export function StoresPage({ onNavigate }: StoresPageProps) {
                 onNavigate(`/stores/${store.slug}`);
               }}
             >
-              Open {store.name} Store
+              Explore {store.name} Deals
               <ArrowRight size={17} aria-hidden="true" />
             </a>
           </article>

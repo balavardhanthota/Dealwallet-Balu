@@ -1,0 +1,79 @@
+[
+  {
+    "slug": "stack-store-sales-with-instant-coupons-india",
+    "title": "How to Stack Store Sales with Instant Coupons in India (2026 Guide)",
+    "category": "Smart Shopping",
+    "author": "Ananya Iyer",
+    "authorRole": "Senior Deals Editor",
+    "publishedDate": "24 Dec 2026",
+    "readTime": "4 min read",
+    "coverImage": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=80",
+    "excerpt": "Most shoppers stop at the sale price. Learn how to check whether a store checkout code and bank card offer stack together before hitting buy.",
+    "sections": [
+      {
+        "id": "check-base-vs-coupon",
+        "heading": "1. Always Compare Price After Coupon, Not Just MRP",
+        "body": "Indian storefronts frequently inflate MRP percentages. On DealWallet, we calculate the actual price after applying the active coupon code so you can compare the true checkout total across Amazon India, Flipkart, and Croma."
+      },
+      {
+        "id": "stack-bank-offers",
+        "heading": "2. Pair Store Coupons with Instant Bank Discounts",
+        "body": "During seasonal events like Winter Tech Fest, store-level promo codes (such as WALLET10 or CROMA1200) often apply at the cart step before your bank card's instant discount triggers on the payment page."
+      },
+      {
+        "id": "verify-timestamps",
+        "heading": "3. Watch Last-Checked Timestamps and Real End Times",
+        "body": "Flash markdowns can end mid-day once inventory allocates. Checking the last-verified timestamp ensures you never waste time copying an expired code."
+      }
+    ],
+    "relatedDealSlugs": ["sony-wh-1000xm5-wireless-anc-headphones", "lg-27-inch-4k-uhd-ips-usb-c-monitor"]
+  },
+  {
+    "slug": "best-anc-headphones-under-25000-dec-2026",
+    "title": "Best Noise-Cancelling Headphones Under ₹25,000 — December 2026 Price Check",
+    "category": "Audio Reviews",
+    "author": "Rohan Kulkarni",
+    "authorRole": "Audio & Tech Analyst",
+    "publishedDate": "22 Dec 2026",
+    "readTime": "5 min read",
+    "coverImage": "https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?auto=format&fit=crop&w=1000&q=80",
+    "excerpt": "We tracked street prices across Amazon India and Croma to find which flagship ANC headphones deliver the steepest real savings this week.",
+    "sections": [
+      {
+        "id": "sony-xm5-drop",
+        "heading": "Sony WH-1000XM5 Drops to ₹20,490 After Code",
+        "body": "With a ₹21,990 sale price and ₹1,500 extra off via WALLET10, the WH-1000XM5 hits its lowest verified checkout price of the winter season."
+      },
+      {
+        "id": "earbuds-alternative",
+        "heading": "Prefer Pocketable ANC? Bose QuietComfort Ultra Earbuds",
+        "body": "If you commute daily and want compact spatial audio, Croma's CROMA1200 code brings Bose QuietComfort Ultra Earbuds down to ₹17,790."
+      }
+    ],
+    "relatedDealSlugs": ["sony-wh-1000xm5-wireless-anc-headphones", "bose-quietcomfort-ultra-earbuds"]
+  },
+  {
+    "slug": "lifetime-free-vs-annual-fee-credit-cards-india",
+    "title": "Lifetime Free vs. Annual-Fee Shopping Credit Cards: Which Saves More?",
+    "category": "Credit Cards",
+    "author": "Meera Nair",
+    "authorRole": "Personal Finance Writer",
+    "publishedDate": "20 Dec 2026",
+    "readTime": "4 min read",
+    "coverImage": "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1000&q=80",
+    "excerpt": "Should you pick a ₹0 lifetime-free card like Amazon Pay ICICI or pay ₹500–₹1,000 for HDFC Millennia and Axis Flipkart? Here is the break-even math.",
+    "sections": [
+      {
+        "id": "break-even-spend",
+        "heading": "Calculating Your Annual Break-Even Spend",
+        "body": "A ₹500 annual fee card needs roughly ₹10,000 in annual 5%-reward shopping to break even. If you shop less frequently, a lifetime-free card guarantees zero fixed cost."
+      },
+      {
+        "id": "sale-eligibility",
+        "heading": "Bank Sale Eligibility Matters",
+        "body": "Co-branded cards sometimes face exclusions during 10% instant bank discount sales, whereas core bank cards like HDFC Millennia and SBI SimplyCLICK usually qualify."
+      }
+    ],
+    "relatedDealSlugs": ["apple-ipad-air-m2-11-inch-128gb"]
+  }
+]

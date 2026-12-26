@@ -1,0 +1,44 @@
+[
+  {
+    "slug": "electronics",
+    "name": "Electronics",
+    "description": "Tablets, 4K monitors, laptops, and smart gadgets with hourly price checks.",
+    "subcategories": ["Tablets", "4K Monitors", "Smart Lighting", "Accessories"],
+    "featuredTags": ["iPad Air", "4K USB-C", "Galaxy Tab"]
+  },
+  {
+    "slug": "audio",
+    "name": "Audio",
+    "description": "ANC headphones, spatial earbuds, and waterproof Bluetooth speakers.",
+    "subcategories": ["ANC Headphones", "TWS Earbuds", "Portable Speakers"],
+    "featuredTags": ["Sony XM5", "Bose QC Ultra", "JBL Flip 6"]
+  },
+  {
+    "slug": "fashion",
+    "name": "Fashion",
+    "description": "Winter jackets, Merino knits, denim, and performance running shoes.",
+    "subcategories": ["Running Shoes", "Denim Jeans", "Winter Jackets", "Sweaters"],
+    "featuredTags": ["Nike Pegasus", "Louis Philippe", "Superdry"]
+  },
+  {
+    "slug": "home-kitchen",
+    "name": "Home & Kitchen",
+    "description": "HEPA air purifiers, espresso coffee makers, and smart home kits.",
+    "subcategories": ["Air Purifiers", "Coffee Makers", "Smart Lighting"],
+    "featuredTags": ["Dyson TP07", "Philips Espresso", "Philips Hue"]
+  },
+  {
+    "slug": "beauty-care",
+    "name": "Beauty & Care",
+    "description": "Dermatologist-favourite serums and hair styling tools with store coupons.",
+    "subcategories": ["Serums & Skincare", "Hair Styling"],
+    "featuredTags": ["The Ordinary", "Dyson Supersonic"]
+  },
+  {
+    "slug": "travel-gear",
+    "name": "Travel & Gear",
+    "description": "Cabin-approved hardshell luggage and 140W GaN fast-charge power banks.",
+    "subcategories": ["Cabin Luggage", "GaN Power Banks"],
+    "featuredTags": ["Samsonite", "Anker 737"]
+  }
+]

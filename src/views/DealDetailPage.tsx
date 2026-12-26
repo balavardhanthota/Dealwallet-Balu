@@ -1,17 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import {
-  AlertCircle,
-  ArrowLeft,
-  Bell,
-  Check,
-  Clock,
-  Copy,
-  ExternalLink,
-  Info,
-  Store as StoreIcon,
-} from 'lucide-react';
+import { ArrowLeft, Bell, Clock, CreditCard, ExternalLink, Info, Store as StoreIcon, AlertCircle } from 'lucide-react';
+import { CouponTicket } from '../components/CouponTicket';
 import { DealCard } from '../components/DealCard';
 import { QrCodeBox } from '../components/QrCodeBox';
 import { StateFeedback } from '../components/StateFeedback';
@@ -32,7 +23,6 @@ interface DealDetailPageProps {
 
 export function DealDetailPage({ slug, onNavigate }: DealDetailPageProps) {
   const deal = getDealBySlug(slug);
-  const [copied, setCopied] = useState(false);
   const [alertStatus, setAlertStatus] = useState<string>('');
 
   if (!deal) {
@@ -60,17 +50,6 @@ export function DealDetailPage({ slug, onNavigate }: DealDetailPageProps) {
     limit: 4,
   }).items.filter((d) => d.id !== deal.id);
 
-  async function copyCoupon() {
-    if (!deal) return;
-    try {
-      await navigator.clipboard.writeText(deal.couponCode);
-    } catch {
-      // ignore
-    }
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 2400);
-  }
-
   async function handleAlertRequest() {
     if (!('Notification' in window)) {
       setAlertStatus('Browser notifications are not supported on this device.');
@@ -84,7 +63,7 @@ export function DealDetailPage({ slug, onNavigate }: DealDetailPageProps) {
     }
   }
 
-  const shareUrl = typeof window !== 'undefined' ? window.location.href : `https://dealwallet.com/deals/${deal.slug}`;
+  const qrTargetUrl = safeStoreUrl !== '#' ? safeStoreUrl : `https://dealwallet.com/deals/${deal.slug}`;
 
   return (
     <div className="container" style={{ paddingTop: '24px' }}>
@@ -196,7 +175,7 @@ export function DealDetailPage({ slug, onNavigate }: DealDetailPageProps) {
               }}
             >
               <div style={{ fontSize: '0.88rem', color: 'var(--ink-secondary)', fontWeight: 600 }}>
-                Final price after coupon
+                {deal.couponCode ? 'Final price after coupon' : deal.cardOffer ? 'Final price with card offer' : 'Live deal price'}
               </div>
               <div style={{ display: 'flex', alignItems: 'baseline', gap: '12px', flexWrap: 'wrap', marginTop: '4px' }}>
                 <span style={{ fontSize: '2rem', fontWeight: 800 }}>
@@ -209,38 +188,23 @@ export function DealDetailPage({ slug, onNavigate }: DealDetailPageProps) {
                   MRP {formatINR(deal.originalPrice)}
                 </span>
               </div>
-              <div style={{ fontSize: '0.86rem', color: 'var(--ink-accent)', fontWeight: 600, marginTop: '6px' }}>
-                {deal.couponLabel}
-              </div>
+              {deal.couponLabel && (
+                <div style={{ fontSize: '0.86rem', color: 'var(--ink-accent)', fontWeight: 600, marginTop: '6px' }}>
+                  {deal.couponLabel}
+                </div>
+              )}
+              {deal.cardOffer && (
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.86rem', color: 'var(--ink-accent)', fontWeight: 700, marginTop: '6px' }}>
+                  <CreditCard size={15} aria-hidden="true" />
+                  <span>{deal.cardOffer}</span>
+                </div>
+              )}
             </div>
 
-            {/* 1-Tap Copy Coupon */}
-            {!isExpired && (
+            {/* 1-Tap Copy Coupon Ticket with Close (only when coupon exists) */}
+            {!isExpired && deal.couponCode && (
               <div style={{ marginBottom: '18px' }}>
-                <button
-                  type="button"
-                  className="btn-gold-chip"
-                  onClick={copyCoupon}
-                  style={{ width: '100%', justifyContent: 'space-between', padding: '12px 18px', fontSize: '1.05rem' }}
-                >
-                  <span>{deal.couponCode}</span>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontFamily: 'var(--font-sans)', fontSize: '0.92rem' }}>
-                    {copied ? (
-                      <>
-                        <Check size={18} aria-hidden="true" />
-                        Copied to clipboard!
-                      </>
-                    ) : (
-                      <>
-                        <Copy size={18} aria-hidden="true" />
-                        Tap to copy code
-                      </>
-                    )}
-                  </span>
-                </button>
-                <div className="sr-only" aria-live="polite">
-                  {copied ? `Coupon code ${deal.couponCode} copied.` : ''}
-                </div>
+                <CouponTicket code={deal.couponCode} />
               </div>
             )}
 
@@ -324,7 +288,7 @@ export function DealDetailPage({ slug, onNavigate }: DealDetailPageProps) {
                 </ul>
               </div>
 
-              <QrCodeBox url={shareUrl} label="Scan on phone" />
+              <QrCodeBox url={qrTargetUrl} label={`Scan to open ${deal.storeName} deal on phone`} />
             </div>
           </div>
         </div>

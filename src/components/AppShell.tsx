@@ -5,6 +5,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { CookieConsent, getStoredConsent } from './CookieConsent';
 import { Footer } from './Footer';
 import { Header } from './Header';
+import { MobileBottomNav } from './MobileBottomNav';
 import { StateFeedback } from './StateFeedback';
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -17,6 +18,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     try {
+      const savedScheme = localStorage.getItem('dw-color-scheme');
+      if (savedScheme === 'light' || savedScheme === 'dark') {
+        document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', savedScheme);
+      }
       setUserEmail(localStorage.getItem('dw-user-email'));
       const q = new URLSearchParams(window.location.search).get('q');
       if (q) setSearchText(q);
@@ -108,6 +113,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         onNavigate={navigate}
         onOpenCookieSettings={() => setShowConsent(true)}
       />
+
+      <MobileBottomNav currentPath={pathname} onNavigate={navigate} />
 
       <CookieConsent
         visible={showConsent}

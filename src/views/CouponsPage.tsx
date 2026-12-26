@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { Check, Clock, Copy, ExternalLink, Sparkles, Tag } from 'lucide-react';
+import { Clock, ExternalLink, Sparkles, Tag } from 'lucide-react';
+import { CouponTicket } from '../components/CouponTicket';
 import {
   formatINR,
   formatLastChecked,
@@ -19,7 +20,6 @@ interface CouponsPageProps {
 export function CouponsPage({ onNavigate }: CouponsPageProps) {
   const [storeFilter, setStoreFilter] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('All');
-  const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const stores = getActiveStores();
   const categories = getCategories();
@@ -28,17 +28,7 @@ export function CouponsPage({ onNavigate }: CouponsPageProps) {
     category: categoryFilter,
     sort: 'most-clicked',
     limit: 24,
-  }).items;
-
-  async function copyCode(id: string, code: string) {
-    try {
-      await navigator.clipboard.writeText(code);
-    } catch {
-      // ignore
-    }
-    setCopiedId(id);
-    window.setTimeout(() => setCopiedId(null), 2200);
-  }
+  }).items.filter((d): d is typeof d & { couponCode: string } => Boolean(d.couponCode));
 
   return (
     <div className="container" style={{ paddingTop: '24px' }}>
@@ -168,24 +158,16 @@ export function CouponsPage({ onNavigate }: CouponsPageProps) {
                 </p>
               </div>
 
-              <div style={{ display: 'flex', gap: '8px' }}>
-                <button
-                  type="button"
-                  className="btn-gold-chip"
-                  style={{ flex: 1, justifyContent: 'space-between' }}
-                  onClick={() => copyCode(`store-${store.slug}`, store.featuredCoupon)}
-                >
-                  <span>{store.featuredCoupon}</span>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontFamily: 'var(--font-sans)', fontSize: '0.8rem' }}>
-                    {copiedId === `store-${store.slug}` ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
-                    {copiedId === `store-${store.slug}` ? 'Copied!' : 'Copy'}
-                  </span>
-                </button>
+              <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                <div style={{ flex: 1 }}>
+                  <CouponTicket code={store.featuredCoupon} compact />
+                </div>
                 <a
                   href={getSafeStoreUrl(`https://www.${store.domain}`)}
                   target="_blank"
                   rel="noopener noreferrer sponsored"
                   className="btn-primary"
+                  style={{ minHeight: '38px', padding: '6px 12px' }}
                   aria-label={`Open ${store.name}`}
                 >
                   <ExternalLink size={16} aria-hidden="true" />
@@ -262,14 +244,9 @@ export function CouponsPage({ onNavigate }: CouponsPageProps) {
                 </div>
 
                 <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
-                  <button
-                    type="button"
-                    className="btn-gold-chip"
-                    onClick={() => copyCode(deal.id, deal.couponCode)}
-                  >
-                    <span>{deal.couponCode}</span>
-                    {copiedId === deal.id ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
-                  </button>
+                  <div style={{ minWidth: '200px' }}>
+                    <CouponTicket code={deal.couponCode} compact />
+                  </div>
                   <a
                     href={getSafeStoreUrl(deal.affiliateUrl)}
                     target="_blank"
